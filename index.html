@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#10121b">
-<title>vaspunch — pancadaria de rua</title>
+<title>vaspunch</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
 :root{--ink:#10121b;--paper:#f7f0df;--lime:#d3ff43;--pink:#ff4f82;--blue:#54d9ff}
@@ -57,10 +57,6 @@ footer{height:24px;flex:none;display:flex;justify-content:space-between;align-it
   letter-spacing:-.055em;text-shadow:0 .045em #1c1124,0 .08em #000a;
 }
 .start-copy .title em{color:var(--lime)}
-.opening-tag{
-  color:#eee7fb;font:700 clamp(10px,1.25vw,14px) 'Space Mono',monospace;
-  text-transform:uppercase;letter-spacing:.17em;margin:clamp(15px,3vh,24px) 0 24px;
-}
 .title-start{min-width:150px;font-size:23px;padding:10px 22px}
 .title-start span{margin-left:22px;font-size:12px}
 .start-hint,.wheel-hint{font:11px 'Space Mono',monospace;color:#c2bdcd}
@@ -72,8 +68,7 @@ footer{height:24px;flex:none;display:flex;justify-content:space-between;align-it
   .start-screen::after{display:none}
   .start-copy{align-items:center;text-align:center;padding:16px 9px 24px}
   .start-copy .title{display:block;font-size:clamp(49px,12vw,78px)}
-  .opening-tag{margin:13px 0 15px}
-}
+  }
 .roster-screen{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,1.02fr);width:min(100%,1100px);min-height:100%;margin:auto;background:#161620}
 .hero-stage{position:relative;display:grid;place-items:center;min-height:380px;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#51446b 0%,#272335 40%,#13131f 75%);border-right:1px solid #454153}
 .hero-stage::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0e0d152e 0 1px,transparent 1px 5px);pointer-events:none}
@@ -128,7 +123,7 @@ footer{height:24px;flex:none;display:flex;justify-content:space-between;align-it
 </head>
 <body>
 <main class="shell">
-  <header><div><div class="brand">vas<span>punch</span></div><div class="tag">pancadaria de rua · edição 01</div></div><div class="right-head"><div class="chip">BAIRRO <b>VILA VÉRTICE</b></div><div class="chip">FICHAS <b id="lives">03</b></div></div></header>
+  <header><div><div class="brand">vas<span>punch</span></div></div><div class="right-head"><div class="chip">QG DA <b>SigmaTech</b></div><div class="chip">FICHAS <b id="lives">03</b></div></div></header>
   <section class="screen" aria-label="Jogo vaspunch">
     <canvas id="game" aria-label="Arena de combate"></canvas>
     <div class="hud"><div class="stat"><div class="label"><span id="playername">REYEL GWYNOKAMI</span><span id="hptext">100%</span></div><div class="bar"><div class="fill" id="hp"></div></div></div><div class="centerhud"><div class="wave" id="wave">ROUND 01</div><div class="score" id="score">000000</div></div><div class="stat right"><div class="label"><span id="enemyname">CRACKUDOS</span><span id="enemytext">—</span></div><div class="bar"><div class="fill" id="enemyhp"></div></div></div></div>
@@ -141,7 +136,7 @@ footer{height:24px;flex:none;display:flex;justify-content:space-between;align-it
     </div>
     <div class="start-copy">
       <h1 class="title" id="gameTitle">vas<em>punch</em></h1>
-      <p class="opening-tag">Pancadaria de rua</p>
+      
       <button class="start title-start" id="openRoster" type="button">START <span aria-hidden="true">▶</span></button>
       <span class="start-hint">Enter ou toque para continuar</span>
     </div>
@@ -923,27 +918,12 @@ function createStartAnimation() {
         return exp(-dot(d,d)*2.8);
       }
 
-      vec2 breath(vec2 center,vec2 radius,float phase,float strength) {
-        float sway=sin(seconds*1.65+phase);
-        float lift=sin(seconds*1.85+phase);
-        return area(uv,center,radius)*vec2(sway*.0012,lift*.0030)*strength;
-      }
-
       float pulse(float rate,float phase) {
         return .42+.36*sin(seconds*rate+phase)+.18*sin(seconds*rate*2.1+phase);
       }
 
       void main() {
-        vec2 shift=breath(vec2(.37,.34),vec2(.081,.19),1.2,.68)
-          +breath(vec2(.51,.30),vec2(.070,.17),3.1,.65)
-          +breath(vec2(.64,.26),vec2(.068,.19),4.1,.72)
-          +breath(vec2(.765,.32),vec2(.076,.18),.3,.69)
-          +breath(vec2(.907,.32),vec2(.071,.18),2.5,.62)
-          +breath(vec2(.455,.495),vec2(.095,.20),.7,1.)
-          +breath(vec2(.658,.49),vec2(.095,.20),2.6,1.)
-          +breath(vec2(.846,.51),vec2(.095,.20),4.5,1.);
-
-        vec3 color=texture2D(artwork,uv+shift).rgb;
+        vec3 color=texture2D(artwork,uv).rgb;
         float amber=area(uv,vec2(.73,.113),vec2(.145,.08))*pulse(1.6,1.)
           +area(uv,vec2(.445,.197),vec2(.09,.07))*pulse(2.3,2.8)
           +area(uv,vec2(.29,.29),vec2(.052,.066))*pulse(2.7,.5)
