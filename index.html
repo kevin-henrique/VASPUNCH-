@@ -164,18 +164,18 @@ footer{height:24px;flex:none;display:flex;justify-content:space-between;align-it
 </main>
 <script>
 (()=>{
-const cvs=document.getElementById('game'),ctx=cvs.getContext('2d');const scene=new Image();const stageBackgrounds=['vaspunch-cenario.png','vaspunch-cenario-2.png','vaspunch-cenario-3.png'];let stage=0;scene.src=stageBackgrounds[stage];const bossSprite=new Image();bossSprite.src='vaspunch-boss-rei-dos-crackudos.png';const enemySprites=[new Image(),new Image(),new Image()];enemySprites[0].src='vaspunch-enemy-crackudo-olive.png';enemySprites[1].src='vaspunch-enemy-crackudo-tunic.png';enemySprites[2].src='vaspunch-enemy-crackudo-coat.png';
+const cvs=document.getElementById('game'),ctx=cvs.getContext('2d');const scene=new Image();const stageBackgrounds=['vaspunch-cenario.png','vaspunch-cenario-2.png','vaspunch-cenario-3.png'];let stage=0;scene.src=stageBackgrounds[stage];const bossSprite=new Image();bossSprite.src='vaspunch-boss-general-dos-crackudos.png';const enemySprites=[new Image(),new Image(),new Image()];enemySprites[0].src='vaspunch-enemy-crackudo-olive.png';enemySprites[1].src='vaspunch-enemy-crackudo-tunic.png';enemySprites[2].src='vaspunch-enemy-crackudo-coat.png';
 const animationFrames = {"rei-dos-crackudos":[[330,0,260,340,460,338],[910,0,255,340,1040,338],[300,347,280,330,440,671],[868,344,350,330,1040,670],[328,681,288,343,470,1017],[880,679,295,344,1025,1015]],"benchimol-traje-loiro":[[122,13,267,486,133,483],[606,17,305,482,152,479],[103,528,296,482,147,479],[586,528,375,479,155,476],[91,1038,371,483,158,480],[581,1039,307,482,153,479]],"benchimol":[[116,10,271,488,135,485],[608,15,304,481,151,478],[106,526,262,478,135,475],[578,529,387,475,155,472],[71,1047,383,474,162,471],[593,1032,304,491,151,488]],"enemy-crackudo-coat":[[116,20,256,476,134,473],[597,26,314,470,160,467],[89,540,338,466,174,463],[580,567,329,439,174,436],[21,1072,480,444,216,441],[541,1084,370,433,204,430]],"enemy-crackudo-olive":[[128,24,254,478,124,475],[599,24,290,476,144,473],[102,535,302,474,150,471],[592,560,313,449,156,446],[52,1062,444,454,183,451],[569,1057,362,459,173,456]],"enemy-crackudo-tunic":[[133,21,231,469,115,466],[598,25,309,466,154,463],[115,535,285,456,142,453],[616,544,283,447,141,444],[54,1059,436,442,169,439],[567,1061,358,442,159,439]],"fanecojj-traje-atual":[[118,23,262,463,130,460],[606,23,291,461,145,458],[93,537,306,460,152,457],[572,536,382,459,151,456],[78,1051,380,471,158,468],[592,1041,300,482,149,479]],"fanecojj":[[118,13,269,478,134,475],[607,19,288,470,143,467],[112,530,263,469,134,466],[605,531,355,469,154,466],[87,1046,366,473,157,470],[601,1033,306,489,152,486]],"hideki-traje-rider":[[105,10,306,488,152,485],[605,14,310,483,154,480],[100,521,326,477,162,474],[592,519,384,481,170,478],[78,1045,395,476,176,473],[590,1035,362,486,180,483]],"hideki":[[159,19,226,425,112,422],[667,21,264,423,131,420],[158,494,256,454,124,454],[651,488,335,460,133,460],[119,948,363,450,158,447],[669,948,272,450,135,447]],"kevin-traje-chef":[[126,9,274,471,136,468],[616,13,286,464,142,461],[92,523,314,459,157,456],[591,525,375,458,157,455],[73,1036,382,472,166,469],[584,1028,327,480,163,477]],"kevin-traje-mascara":[[122,11,251,472,125,469],[600,14,302,469,150,466],[93,522,298,471,149,468],[600,522,369,473,141,470],[74,1041,389,482,168,479],[583,1036,331,487,165,484]],"kevin":[[129,12,245,452,122,449],[629,14,254,448,126,445],[113,526,237,449,118,446],[602,526,355,449,140,446],[90,1041,362,447,140,444],[606,1036,285,452,142,449]],"marcus-traje-palhaco":[[124,7,260,487,129,484],[601,15,295,479,147,476],[100,527,293,475,146,472],[588,524,391,478,142,475],[86,1036,387,487,154,484],[593,1036,300,487,149,484]],"marcus":[[119,9,261,474,130,471],[605,14,284,469,141,466],[117,522,249,461,126,458],[604,524,352,460,139,457],[91,1037,371,469,143,466],[598,1027,289,479,143,476]],"rafa-traje-capitao":[[92,13,295,471,153,468],[593,18,319,464,176,461],[93,529,306,466,169,463],[585,527,388,468,157,465],[56,1044,406,473,185,470],[589,1040,321,477,157,474]],"rafa":[[107,11,289,471,144,468],[612,11,297,469,148,466],[103,522,279,469,143,466],[568,522,408,469,173,466],[67,1042,392,476,179,473],[572,1038,359,481,179,478]],"reyel-traje-ghost":[[129,13,258,484,129,481],[600,17,321,478,160,475],[110,529,283,479,141,476],[606,529,363,479,145,476],[90,1042,365,481,157,478],[602,1042,315,481,157,478]],"reyel":[[120,12,261,477,130,474],[604,15,297,474,148,471],[114,527,253,475,130,472],[602,526,373,475,145,472],[83,1045,384,470,157,467],[596,1033,315,483,157,480]],"victorya-classico":[[121,7,279,464,139,461],[630,9,272,461,135,458],[117,522,279,455,140,452],[608,523,343,456,153,453],[88,1039,369,467,167,464],[600,1031,323,475,161,472]],"victorya-traje-gotico":[[140,13,264,481,131,478],[617,15,269,477,134,474],[95,524,294,483,146,480],[606,522,356,488,149,485],[98,1038,368,491,147,488],[615,1031,269,498,134,495]],"victorya-traje-rose":[[103,5,292,485,148,482],[603,9,318,476,162,473],[92,519,338,473,168,470],[603,519,358,477,165,474],[83,1030,378,491,182,488],[589,1029,319,492,159,489]],"victorya":[[109,21,285,470,149,467],[586,22,327,467,183,464],[79,533,300,464,184,461],[558,534,402,463,212,460],[49,1048,407,462,209,459],[567,1044,342,466,192,463]]};
 const animationSheets = new Map();
 function getAnimation(sprite) {
   const name = sprite.src.split('/').pop().replace(/^vaspunch-|\.png$/g,'');
-  const key = name === 'boss-rei-dos-crackudos' ? 'rei-dos-crackudos' : name === 'victorya-traje-capa' ? 'victorya' : name === 'victorya' ? 'victorya-classico' : name;
+  const key = name === 'boss-rei-dos-crackudos' || name === 'boss-general-dos-crackudos' ? 'rei-dos-crackudos' : name === 'victorya-traje-capa' ? 'victorya' : name === 'victorya' ? 'victorya-classico' : name;
   if (animationSheets.has(key)) return animationSheets.get(key);
   const image = new Image();
   const sheet = {image, frames:null};
   animationSheets.set(key,sheet);
   sheet.frames = animationFrames[key].map(([x,y,w,h,anchor,ground]) => ({x,y,w,h,anchor,ground}));
-  image.src = key==='rei-dos-crackudos'?'vaspunch-boss-rei-dos-crackudos.png':'vaspunch-motion-'+key+'.png';
+  image.src = key==='rei-dos-crackudos'?'vaspunch-boss-general-dos-crackudos.png':'vaspunch-motion-'+key+'.png';
   return sheet;
 }
 
@@ -207,7 +207,7 @@ function advanceStage(){
   player.x=54;
   player.face=1;
   player.attack=0;
-  pop(round===3?"REI DOS CRACKUDOS!":"GO! ROUND 02");
+  pop(round===3?"GENERAL DOS CRACKUDOS!":"GO! ROUND 02");
   spawnWave();
 }
 function spawnWave(){
@@ -216,7 +216,7 @@ function spawnWave(){
   if(round===3){
     enemies.push({x:W*.78,y:H*.86,hp:520,max:520,face:-1,attack:0,variant:0,cd:1.2,stun:0,walk:0,boss:true});
     document.getElementById('wave').textContent='BOSS';
-    document.getElementById('enemyname').textContent='REI DOS CRACKUDOS';
+    document.getElementById('enemyname').textContent='GENERAL DOS CRACKUDOS';
     return;
   }
   const n=round===1?4:6;
@@ -882,7 +882,8 @@ function drawBoss(enemy){
   else if(enemy.moving)frame=1+Math.floor(enemy.walk/Math.PI)%2;
   drawShadow(34);
   if(!drawAnimation(sheet,frame,height)&&bossSprite.complete&&bossSprite.naturalWidth){
-    ctx.drawImage(bossSprite,0,0,bossSprite.naturalWidth,bossSprite.naturalHeight,-height*.6,3-height,height*1.2,height);
+    const pose=animationFrames['rei-dos-crackudos'][frame],scale=height/animationFrames['rei-dos-crackudos'][0][5];
+    ctx.drawImage(bossSprite,pose[0],pose[1],pose[2],pose[3],-pose[4]*scale,3-pose[5]*scale,pose[2]*scale,pose[3]*scale);
   }
 }
 function drawPerson(p,hero=false) {
