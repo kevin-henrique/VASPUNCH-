@@ -13,6 +13,7 @@ body{font-family:'Barlow Condensed',Impact,sans-serif;display:grid;place-items:c
 .shell{width:min(100vw,1200px);height:min(100dvh,760px);padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px}
 header{height:58px;display:flex;align-items:center;justify-content:space-between;flex:none}
 .brand{font-weight:900;font-size:36px;letter-spacing:-1.8px;line-height:.8}.brand span{color:var(--lime)}
+.brand-logo{display:block;width:clamp(126px,16vw,176px);height:auto;overflow:visible}
 .tag{font:10px 'Space Mono',monospace;letter-spacing:2px;color:#aaa5b4;text-transform:uppercase;margin-top:7px}
 .right-head{display:flex;align-items:center;gap:18px}.chip{border:1px solid #444452;border-radius:4px;padding:8px 10px;font:10px 'Space Mono',monospace;color:#c8c3d1;letter-spacing:.4px}.chip b{color:var(--lime)}
 .screen{position:relative;flex:1;min-height:0;overflow:hidden;border:1px solid #52505f;border-radius:5px;background:#262438;box-shadow:0 20px 70px #0008}
@@ -57,6 +58,7 @@ footer{height:24px;flex:none;display:flex;justify-content:space-between;align-it
   letter-spacing:-.055em;text-shadow:0 .045em #1c1124,0 .08em #000a;
 }
 .start-copy .title em{color:var(--lime)}
+.title-logo{display:block;width:min(100%,780px);height:auto;overflow:visible}
 .title-start{min-width:150px;font-size:23px;padding:10px 22px}
 .title-start span{margin-left:22px;font-size:12px}
 .start-hint,.wheel-hint{font:11px 'Space Mono',monospace;color:#c2bdcd}
@@ -123,7 +125,7 @@ footer{height:24px;flex:none;display:flex;justify-content:space-between;align-it
 </head>
 <body>
 <main class="shell">
-  <header><div><div class="brand">vas<span>punch</span></div></div><div class="right-head"><div class="chip">QG DA <b>SigmaTech</b></div><div class="chip">FICHAS <b id="lives">03</b></div></div></header>
+  <header><div class="brand"><img class="brand-logo" src="vaspunch-logo.svg" alt="vaspunch"></div><div class="right-head"><div class="chip">QG DA <b>SigmaTech</b></div><div class="chip">FICHAS <b id="lives">03</b></div></div></header>
   <section class="screen" aria-label="Jogo vaspunch">
     <canvas id="game" aria-label="Arena de combate"></canvas>
     <div class="hud"><div class="stat"><div class="label"><span id="playername">REYEL GWYNOKAMI</span><span id="hptext">100%</span></div><div class="bar"><div class="fill" id="hp"></div></div></div><div class="centerhud"><div class="wave" id="wave">ROUND 01</div><div class="score" id="score">000000</div></div><div class="stat right"><div class="label"><span id="enemyname">CRACKUDOS</span><span id="enemytext">—</span></div><div class="bar"><div class="fill" id="enemyhp"></div></div></div></div>
@@ -135,7 +137,7 @@ footer{height:24px;flex:none;display:flex;justify-content:space-between;align-it
       <canvas class="start-art start-motion" id="startMotion" aria-hidden="true" hidden></canvas>
     </div>
     <div class="start-copy">
-      <h1 class="title" id="gameTitle">vas<em>punch</em></h1>
+      <h1 class="title" id="gameTitle"><img class="title-logo" src="vaspunch-logo.svg" alt="vaspunch"></h1>
       
       <button class="start title-start" id="openRoster" type="button">START <span aria-hidden="true">▶</span></button>
       <span class="start-hint">Enter ou toque para continuar</span>
