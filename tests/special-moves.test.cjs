@@ -11,7 +11,7 @@ for(let id=0;id<8;id++)for(const face of [-1,1]){
   const front={x:400+face*100,y:400,hp:500},back={x:400-face*100,y:400,hp:500},otherLane={x:400+face*100,y:250,hp:500};
   const moves=context.createSpecialMoves({ctx,player,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),burst(){},pop(){},width:()=>1200,height:()=>600,character:()=>id,enemies:()=>[front,back,otherLane],active:()=>active,addScore(){},shake(){},strikeBreakables(){}});
   assert(moves.primary());assert(!moves.primary());moves.update(.2);assert.equal(front.hp,435);assert.equal(back.hp,500);assert.equal(otherLane.hp,500);moves.update(.1);assert.equal(front.hp,435);
-  player.attackCd=0;
+  player.attackCd=0;front.x=400+face*100;
   const available=!!context.VaspunchMoves[id];assert.equal(moves.secondary(),available);
   if(available){
     assert(!moves.secondary());
