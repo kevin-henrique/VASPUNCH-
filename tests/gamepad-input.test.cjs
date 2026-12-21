@@ -20,6 +20,10 @@ pad.buttons.forEach((_,i)=>press(i,false));mode='roster';poll();events=[];press(
 press(15,false);poll();press(4);poll();assert.equal(events.at(-1),'costumePrevious');press(4,false);press(5);poll();assert.equal(events.at(-1),'costumeNext');
 press(5,false);press(1);poll();assert.equal(events.at(-1),'back');press(1,false);press(9);poll();assert.equal(events.at(-1),'confirm');
 mode='death';poll();press(9,false);poll();press(0);poll();assert.equal(events.at(-1),'confirm');press(0,false);press(1);poll();assert.equal(events.at(-1),'back');
+pad.buttons.forEach((_,i)=>press(i,false));mode='maps';poll();events=[];
+press(15);poll();assert.deepEqual(events,['next']);press(15,false);poll();press(14);poll();assert.equal(events.at(-1),'previous');
+press(14,false);poll();const beforeShoulder=events.length;press(4);poll();assert.equal(events.length,beforeShoulder);press(4,false);poll();
+press(0);poll();assert.equal(events.at(-1),'confirm');press(0,false);poll();press(1);poll();assert.equal(events.at(-1),'back');
 pad.mapping='';assert.equal(Object.keys(poll()).length,0);assert(statuses.at(-1).includes('sem mapeamento'));
 const unavailable=scope.createGamepadInput({getPads:()=>{throw Error('Unavailable');},isFocused:()=>true});assert.equal(Object.keys(unavailable.poll('game')).length,0);
 console.log('PASS: standard mapping, three attacks, analog deadzone, D-pad, menu edges/repeat, costumes, retry, back, focus loss, disconnect/reconnect and unavailable API.');
