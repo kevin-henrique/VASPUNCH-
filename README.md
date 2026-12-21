@@ -1,6 +1,19 @@
 # Vaspunch
 
-Jogo de luta de rua para navegador. Abra `index.html` para jogar; mantenha `special-moves.js` e as imagens na mesma pasta.
+Jogo de luta de rua para navegador. Abra `index.html` para jogar; mantenha os arquivos JavaScript, CSS, a pasta `characters` e as imagens junto ao jogo.
+
+## Mapas
+
+Depois de escolher lutador e traje, clique em **Escolher mapa**. Escolha com mouse/toque, setas esquerda/direita ou direcional do controle; confirme em **Jogar neste mapa**, Enter ou A/✕. Esc ou B/○ retorna aos lutadores.
+
+- **Bonde do Asfalto:** a campanha original, terminando no General dos Crackudos.
+- **Empresa • Jabil:** portaria → linha de produção → sala da chefia. Enfrente os funcionários masculino e feminino uniformizados; o chefe final é **Mineiro Arrombado**, com bata Jabil e óculos circulares.
+
+Derrote todos os inimigos, espere o sinal **GO >** e caminhe até a borda direita para entrar na próxima área. A terceira área termina ao derrotar o chefe. Tentar novamente após morrer preserva o mapa escolhido e reinicia na primeira área.
+
+Os três novos adversários têm seis quadros: guarda, dois passos, preparação do golpe, soco e reação ao dano. Ao serem derrotados, a reação inclina e desaparece antes da passagem ser liberada. Recortes e âncoras dos pés ficam em `campaigns.js`; as folhas PNG são transparentes.
+
+Para servir localmente com Node.js: `node tests/serve.cjs`, depois abra `http://127.0.0.1:4173`. A rota `/__test` executa verificações de imagens, seleção, progressão, combate, morte e vitória no navegador; os controles de diagnóstico só existem nessa rota.
 
 - **Setas ou WASD:** mover o lutador.
 - **Z / J:** socar e quebrar aparelhos que podem soltar latas de cura.
