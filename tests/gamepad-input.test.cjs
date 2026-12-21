@@ -1,0 +1,25 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'../gamepad-input.js'),'utf8');
+const scope=vm.createContext({});vm.runInContext(source,scope);
+let pads=[],focus=true,events=[],statuses=[];
+const input=scope.createGamepadInput({getPads:()=>pads,isFocused:()=>focus,onAction:a=>events.push(a),onStatus:s=>statuses.push(s)});
+let time=0,mode='title';const poll=()=>input.poll(mode,time+=16);
+const pad={id:'Test controller',index:0,connected:true,mapping:'standard',axes:[0,0],buttons:Array.from({length:16},()=>({pressed:false,value:0}))};
+function press(index,value=true){pad.buttons[index]={pressed:value,value:value?1:0};}
+assert.equal(Object.keys(poll()).length,0);pads=[null,pad];poll();
+press(0);poll();assert.deepEqual(events,['confirm']);poll();assert.equal(events.length,1);
+mode='game';assert.equal(poll().z,false);press(0,false);poll();press(0);assert(poll().z);assert(!poll().z);
+press(0,false);press(2);assert(poll().x);assert(!poll().x);press(2,false);press(3);assert(poll().c);
+pad.axes=[.2,-.2];let state=poll();assert(!state.arrowright&&!state.arrowup);
+pad.axes=[.8,-.8];state=poll();assert(state.arrowright&&state.arrowup);
+pad.axes=[-.8,.8];state=poll();assert(state.arrowleft&&state.arrowdown);
+pad.axes=[0,0];press(14);press(12);state=poll();assert(state.arrowleft&&state.arrowup);
+focus=false;assert.equal(Object.keys(poll()).length,0);focus=true;assert.equal(Object.keys(poll()).length,0);assert(!poll().c);
+pads=[];assert.equal(Object.keys(poll()).length,0);pads=[pad];assert.equal(Object.keys(poll()).length,0);
+pad.buttons.forEach((_,i)=>press(i,false));mode='roster';poll();events=[];press(15);poll();assert.deepEqual(events,['next']);poll();assert.equal(events.length,1);time+=400;poll();assert.equal(events.length,2);
+press(15,false);poll();press(4);poll();assert.equal(events.at(-1),'costumePrevious');press(4,false);press(5);poll();assert.equal(events.at(-1),'costumeNext');
+press(5,false);press(1);poll();assert.equal(events.at(-1),'back');press(1,false);press(9);poll();assert.equal(events.at(-1),'confirm');
+mode='death';poll();press(9,false);poll();press(0);poll();assert.equal(events.at(-1),'confirm');press(0,false);press(1);poll();assert.equal(events.at(-1),'back');
+pad.mapping='';assert.equal(Object.keys(poll()).length,0);assert(statuses.at(-1).includes('sem mapeamento'));
+const unavailable=scope.createGamepadInput({getPads:()=>{throw Error('Unavailable');},isFocused:()=>true});assert.equal(Object.keys(unavailable.poll('game')).length,0);
+console.log('PASS: standard mapping, three attacks, analog deadzone, D-pad, menu edges/repeat, costumes, retry, back, focus loss, disconnect/reconnect and unavailable API.');

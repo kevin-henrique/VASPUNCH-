@@ -28,3 +28,19 @@ Ao perder a última vida, a tela de morte mostra os oito lutadores no céu. Use 
 A `main` reúne todos os especiais. Cada branch de personagem parte da mesma base compartilhada e contém apenas a implementação exclusiva daquele lutador, em `characters/<nome>.js`. As demais entradas são reservadas até a integração. As correções do chefe, o soco azul, os controles e a tela de morte pertencem à base comum.
 
 Verificação local: `node tests/special-moves.test.cjs`.
+
+## Controle (gamepad)
+
+Controles com mapeamento padrão da Gamepad API, incluindo modelos compatíveis com Xbox e PlayStation:
+
+- Analógico esquerdo ou direcional: mover; esquerda/direita selecionam lutadores no menu.
+- A / ✕: soco; confirma nos menus e tenta novamente na tela de morte.
+- X / □: soco especial azul.
+- Y / △: especial exclusivo.
+- B / ○: voltar; na tela de morte abre a seleção de lutadores.
+- LB / L1 e RB / R1: traje anterior e próximo.
+- Start / Options: confirmar nos menus.
+
+Conecte o controle, dê foco à janela e aperte um botão para o navegador detectá-lo. Solte e pressione novamente para confirmar. O analógico tem zona morta de 25% para evitar movimento involuntário. Teclado e toque continuam disponíveis. Ao desconectar ou tirar o foco da janela, os comandos do controle são liberados. O navegador precisa oferecer a Gamepad API; se o arquivo local não expuser o controle, sirva a pasta por localhost ou HTTPS.
+
+Teste do controle: `node tests/gamepad-input.test.cjs`.
