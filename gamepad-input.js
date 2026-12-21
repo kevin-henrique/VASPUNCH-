@@ -26,12 +26,12 @@ function createGamepadInput({getPads=()=>navigator.getGamepads?.()||[],isFocused
     }else if(!changed){
       if(edge('b'))onAction('back');
       else if(edge('a')||edge('start'))onAction('confirm');
-      else if(mode==='roster'){
+      else if(mode==='roster'||mode==='maps'){
         const direction=Number(right)-Number(left);
         if(direction&&(direction!==lastDirection||time>=repeatAt)){onAction(direction<0?'previous':'next');repeatAt=time+(direction!==lastDirection?380:140);}
         lastDirection=direction;
-        if(edge('lb'))onAction('costumePrevious');
-        if(edge('rb'))onAction('costumeNext');
+        if(mode==='roster'&&edge('lb'))onAction('costumePrevious');
+        if(mode==='roster'&&edge('rb'))onAction('costumeNext');
       }
     }
     previous=pressed;return result;
