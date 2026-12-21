@@ -1,0 +1,19 @@
+.map-screen{width:min(900px,94%);margin:auto;padding:34px 14px 20px}
+.map-screen h2{font-size:clamp(30px,5vw,52px);line-height:1;margin:8px 0 12px;text-transform:uppercase}
+.map-kicker{color:var(--lime);font:10px 'Space Mono',monospace;letter-spacing:3px;margin:0}
+.map-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.map-option{padding:0 0 14px;overflow:hidden;border:2px solid #57566b;border-radius:5px;background:#1d1f30;color:var(--paper);text-align:left;cursor:pointer;font:inherit}
+.map-option img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block;image-rendering:pixelated}
+.map-option strong,.map-option span{display:block;padding:0 12px}
+.map-option strong{font-size:25px;margin-top:10px}.map-option span{font-size:15px;color:#bdb9ca;margin-top:4px}
+.map-option.selected{border-color:var(--lime);background:#2a3035;box-shadow:0 0 0 1px var(--lime)}
+.map-option:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.map-route{display:flex;gap:8px;list-style:none;padding:0;margin:10px 0 16px}
+.map-route li{flex:1;min-width:0;font-size:15px;color:#d1ced9}
+.map-route img{display:block;width:100%;aspect-ratio:16/6;object-fit:cover;margin-bottom:5px;border:1px solid #515062;image-rendering:pixelated}
+.map-actions{display:flex;gap:16px;align-items:center;justify-content:space-between}
+.map-back{background:none;border:1px solid #656175;color:var(--paper);padding:10px 16px;cursor:pointer;font:700 16px 'Barlow Condensed',sans-serif}
+.map-help{font:10px 'Space Mono',monospace;color:#b1aabd;line-height:1.6;margin:12px 0 0}
+.centerhud .wave{max-width:180px}
+@media(max-width:650px){.centerhud .wave{max-width:90px;font-size:8px;letter-spacing:.6px}}
+@media(max-width:650px){.map-screen{padding:35px 8px 12px}.map-options{gap:8px;margin:12px 0}.map-option strong{font-size:21px}.map-option strong,.map-option span{padding:0 8px}.map-option span{font-size:13px}.map-route{gap:5px}.map-route li{font-size:13px}.map-actions{gap:8px}.map-actions .start{font-size:16px;padding:12px 18px}}
