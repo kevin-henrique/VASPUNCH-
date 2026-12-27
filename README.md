@@ -57,3 +57,11 @@ Controles com mapeamento padrão da Gamepad API, incluindo modelos compatíveis 
 Conecte o controle, dê foco à janela e aperte um botão para o navegador detectá-lo. Solte e pressione novamente para confirmar. O analógico tem zona morta de 25% para evitar movimento involuntário. Teclado e toque continuam disponíveis. Ao desconectar ou tirar o foco da janela, os comandos do controle são liberados. O navegador precisa oferecer a Gamepad API; se o arquivo local não expuser o controle, sirva a pasta por localhost ou HTTPS.
 
 Teste do controle: `node tests/gamepad-input.test.cjs`.
+
+## Balbina abandonada
+
+Na seleção de mapas, escolha **Balbina abandonada** e **Explorar cenários** para visitar a cidade abandonada, a UBS Balbina e a sala de vacinação em ruínas. Caminhe até a borda direita para avançar; a saída da terceira área retorna à seleção de mapas. Esta prévia ainda não possui inimigos ou chefe.
+
+Os três ambientes têm névoa animada, que fica estática quando a preferência de movimento reduzido está ativa. A etapa de Balbina na campanha Asfalto também usa o novo cenário sombrio; a imagem original foi preservada. As artes e os prompts estão nos arquivos vaspunch-balbina-*.png e balbina-cenarios-prompts.txt.
+
+Teste da névoa: node tests/scene-fog.test.cjs.

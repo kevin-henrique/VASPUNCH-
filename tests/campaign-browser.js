@@ -52,11 +52,22 @@ window.addEventListener('load',async()=>{
     endGame(false);click('deathChoose');click('start');
     mapOptions.querySelector('[data-map="asfalto"]').click();click('mapPlay');
     assert(selectedMap===0&&scene.src.endsWith('vaspunch-cenario.png')&&enemies.length===4,'Original campaign selectable');
-    clearStage();exitRight();clearStage();exitRight();
+    while(round<campaign().stages.length){clearStage();exitRight();}
     assert(enemies[0].hp===520&&document.getElementById('enemyname').textContent==='GENERAL DOS CRACKUDOS','Original boss preserved');
     clearStage();assert(!active&&!rosterScreen.hidden&&deathScreen.hidden,'Original victory');
     click('start');selectMap(1);click('mapPlay');clearStage();exitRight();clearStage();exitRight();clearStage();
     assert(!active&&!rosterScreen.hidden&&document.getElementById('intro').textContent.includes('Empresa'),'Company victory');
+    click('start');selectMap(VaspunchCampaigns.findIndex(c=>c.id==='balbina'));click('mapPlay');
+    assert(active&&enemies.length===0&&breakables.length===0&&advanceReady,'Balbina starts as an empty traversable preview');
+    for(let area=0;area<3;area++){
+      assert(stage===area&&campaign().stages[stage].fog,'Correct Balbina stage and fog');
+      update(.035);assert(active&&enemies.length===0,'Empty preview does not auto-complete or spawn placeholder enemies');
+      drawSceneFog(ctx,W,H,1000,campaign().stages[stage].fog,false);
+      exitRight();
+    }
+    assert(!active&&!mapScreen.hidden&&round===3,'Leaving final preview returns to maps, without fake victory');
+    selectMap(0);click('mapPlay');assert(enemies.length>0&&!campaign().previewOnly,'Switching back restores normal combat');
+    active=false;showMapSelection();
     // Screenshots can select stages without shipping debug controls in the game.
     const toolbar=document.createElement('div');toolbar.id='testPreviews';Object.assign(toolbar.style,{position:'fixed',top:'0',left:'0',zIndex:99});
     for(const [index,name] of ['Portaria','Produção','Chefia'].entries()){

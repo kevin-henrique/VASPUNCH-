@@ -4,7 +4,7 @@ const VaspunchCampaigns = [
     stages:[
       {name:'Rua',background:'vaspunch-cenario.png'},
       {name:'Bairro',background:'vaspunch-cenario-2.png'},
-      {name:'Balbina',background:'vaspunch-cenario-balbina.png'},
+      {name:'Balbina',background:'vaspunch-balbina-abandonada.png',fog:'outdoor'},
       {name:'General dos Crackudos',background:'vaspunch-cenario-3.png'}
     ],enemies:['vaspunch-enemy-crackudo-olive.png','vaspunch-enemy-crackudo-tunic.png','vaspunch-enemy-crackudo-coat.png']},
   {id:'empresa',name:'Empresa • Jabil',enemyName:'EQUIPE JABIL',bossName:'MINEIRO ARROMBADO',bossHp:620,
@@ -12,7 +12,13 @@ const VaspunchCampaigns = [
       {name:'Portaria',background:'vaspunch-empresa-portaria.png'},
       {name:'Linha de produção',background:'vaspunch-empresa-producao.png'},
       {name:'Sala da chefia',background:'vaspunch-empresa-chefia.png'}
-    ],enemies:['vaspunch-enemy-jabil-masculino.png','vaspunch-enemy-jabil-feminino.png']}
+    ],enemies:['vaspunch-enemy-jabil-masculino.png','vaspunch-enemy-jabil-feminino.png']},
+  {id:'balbina',name:'Balbina abandonada',enemyName:'CRIATURAS DA UBS',bossName:'MÉDICO DISTORCIDO',bossHp:780,
+    stages:[
+      {name:'Cidade abandonada',background:'vaspunch-balbina-abandonada.png',fog:'outdoor'},
+      {name:'UBS Balbina',background:'vaspunch-balbina-ubs.png',fog:'outdoor'},
+      {name:'Sala de vacinação',background:'vaspunch-balbina-vacinacao.png',fog:'indoor'}
+    ],enemies:['vaspunch-balbina-sem-bracos.png','vaspunch-balbina-enfermeira.png']}
 ];
 
 // Six poses, in reading order: guard, stride A, stride B, wind-up, punch, hurt.

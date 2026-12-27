@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const scope=vm.createContext({});vm.runInContext(fs.readFileSync(__dirname+'/../scene-fog.js','utf8'),scope);
+let draws=[],depth=0;
+const ctx={save(){depth++;},restore(){depth--;},translate(x,y){draws.push([x,y]);},scale(){},createRadialGradient(){return {addColorStop(){}};},fillRect(){}};
+scope.drawSceneFog(ctx,1000,600,1000,undefined);assert.equal(draws.length,0);
+scope.drawSceneFog(ctx,1000,600,1000,'outdoor');assert.equal(draws.length,8);assert.equal(depth,0);const first=JSON.stringify(draws);
+draws=[];scope.drawSceneFog(ctx,1000,600,2000,'outdoor');assert.notEqual(JSON.stringify(draws),first);
+draws=[];scope.drawSceneFog(ctx,1000,600,1000,'indoor',true);const still=JSON.stringify(draws);
+draws=[];scope.drawSceneFog(ctx,1000,600,9000,'indoor',true);assert.equal(JSON.stringify(draws),still);assert.equal(depth,0);
+console.log('PASS: fog only on flagged stages, drifting animation, reduced-motion static and canvas state restored.');
