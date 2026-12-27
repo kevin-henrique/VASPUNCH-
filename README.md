@@ -62,6 +62,6 @@ Teste do controle: `node tests/gamepad-input.test.cjs`.
 
 Na seleção de mapas, escolha **Balbina abandonada** e **Explorar cenários** para visitar a cidade abandonada, a UBS Balbina e a sala de vacinação em ruínas. Caminhe até a borda direita para avançar; a saída da terceira área retorna à seleção de mapas. Esta prévia ainda não possui inimigos ou chefe.
 
-Os três ambientes têm névoa animada, que fica estática quando a preferência de movimento reduzido está ativa. A etapa de Balbina na campanha Asfalto também usa o novo cenário sombrio; a imagem original foi preservada. As artes e os prompts estão nos arquivos vaspunch-balbina-*.png e balbina-cenarios-prompts.txt.
+Os três ambientes têm névoa animada, que fica estática quando a preferência de movimento reduzido está ativa. A campanha Balbina é separada do Bonde do Asfalto. A imagem original foi preservada. As artes e os prompts estão nos arquivos vaspunch-balbina-*.png e balbina-cenarios-prompts.txt.
 
 Teste da névoa: node tests/scene-fog.test.cjs.

@@ -4,7 +4,6 @@ const VaspunchCampaigns = [
     stages:[
       {name:'Rua',background:'vaspunch-cenario.png'},
       {name:'Bairro',background:'vaspunch-cenario-2.png'},
-      {name:'Balbina',background:'vaspunch-balbina-abandonada.png',fog:'outdoor'},
       {name:'General dos Crackudos',background:'vaspunch-cenario-3.png'}
     ],enemies:['vaspunch-enemy-crackudo-olive.png','vaspunch-enemy-crackudo-tunic.png','vaspunch-enemy-crackudo-coat.png']},
   {id:'empresa',name:'Empresa • Jabil',enemyName:'EQUIPE JABIL',bossName:'MINEIRO ARROMBADO',bossHp:620,
