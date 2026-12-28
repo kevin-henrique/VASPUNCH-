@@ -1,18 +1,18 @@
 /* Campaign data is shared by map selection, spawning and the HUD. */
 const VaspunchCampaigns = [
-  {id:'asfalto',name:'Bonde do Asfalto',enemyName:'CRACKUDOS',bossName:'GENERAL DOS CRACKUDOS',bossHp:520,
+  {id:'asfalto',name:'Bonde do Asfalto',fighter:0,enemyName:'CRACKUDOS',bossName:'GENERAL DOS CRACKUDOS',bossHp:520,
     stages:[
       {name:'Rua',background:'vaspunch-cenario.png'},
       {name:'Bairro',background:'vaspunch-cenario-2.png'},
       {name:'General dos Crackudos',background:'vaspunch-cenario-3.png'}
     ],enemies:['vaspunch-enemy-crackudo-olive.png','vaspunch-enemy-crackudo-tunic.png','vaspunch-enemy-crackudo-coat.png']},
-  {id:'empresa',name:'Empresa • Jabil',enemyName:'EQUIPE JABIL',bossName:'MINEIRO ARROMBADO',bossHp:620,
+  {id:'empresa',name:'Empresa • Jabil',fighter:6,enemyName:'EQUIPE JABIL',bossName:'MINEIRO ARROMBADO',bossHp:620,
     stages:[
       {name:'Portaria',background:'vaspunch-empresa-portaria.png'},
       {name:'Linha de produção',background:'vaspunch-empresa-producao.png'},
       {name:'Sala da chefia',background:'vaspunch-empresa-chefia.png'}
     ],enemies:['vaspunch-enemy-jabil-masculino.png','vaspunch-enemy-jabil-feminino.png']},
-  {id:'balbina',name:'Balbina abandonada',enemyName:'CRIATURAS DA UBS',bossName:'MÉDICO DISTORCIDO',bossHp:780,
+  {id:'balbina',name:'Balbina abandonada',fighter:5,enemyName:'CRIATURAS DA UBS',bossName:'MÉDICO DISTORCIDO',bossHp:780,
     stages:[
       {name:'Cidade abandonada',background:'vaspunch-balbina-abandonada.png',fog:'outdoor'},
       {name:'UBS Balbina',background:'vaspunch-balbina-ubs.png',fog:'outdoor'},

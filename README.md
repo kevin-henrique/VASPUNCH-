@@ -2,14 +2,20 @@
 
 Jogo de luta de rua para navegador. Abra `index.html` para jogar; mantenha os arquivos JavaScript, CSS, a pasta `characters` e as imagens junto ao jogo.
 
-## Mapas
+## Modos de jogo
 
-Depois de escolher lutador e traje, clique em **Escolher mapa**. Escolha com mouse/toque, setas esquerda/direita ou direcional do controle; confirme em **Jogar neste mapa**, Enter ou A/✕. Esc ou B/○ retorna aos lutadores.
+Na tela inicial, escolha entre **Modo História** e **Modo Versus**.
+
+- **História:** mapa e lutador são automáticos, nesta ordem: Bonde do Asfalto com Reyel → Empresa • Jabil com Victorya → Balbina abandonada com FanecoJJ. A campanha salva o próximo mapa no navegador. Ao concluir cada mapa, libera os trajes alternativos do lutador daquela campanha.
+- **Versus:** duelo local para duas pessoas. P1 usa teclado (setas ou WASD; Z, X e C para golpes). P2 usa o primeiro controle conectado (direcional; A/✕ soco; X/□ e Y/△ golpes fortes). P1 e P2 escolhem lutadores separados na tela de roleta. As arenas usam as imagens atuais até chegarem as artes próprias do Versus.
+
+Os mapas do modo História seguem estas campanhas:
 
 - **Bonde do Asfalto:** a campanha original, terminando no General dos Crackudos.
-- **Empresa • Jabil:** portaria → linha de produção → sala da chefia. Enfrente os funcionários masculino e feminino uniformizados; o chefe final é **Mineiro Arrombado**, com bata Jabil e óculos circulares.
+- **Empresa • Jabil:** portaria → linha de produção → sala da chefia. Enfrente funcionários uniformizados; o chefe final é **Mineiro Arrombado**, com bata Jabil e óculos circulares.
+- **Balbina abandonada:** cidade abandonada → UBS Balbina → sala de vacinação. Enfrente as criaturas da UBS e o **Médico Distorcido**.
 
-Derrote todos os inimigos, espere o sinal **GO >** e caminhe até a borda direita para entrar na próxima área. A terceira área termina ao derrotar o chefe. Tentar novamente após morrer preserva o mapa escolhido e reinicia na primeira área.
+Derrote todos os inimigos, espere o sinal **GO >** e caminhe até a borda direita para entrar na próxima área. A última área de cada campanha termina ao derrotar o chefe. Tentar novamente reinicia o mapa atual; no Versus, inicia a revanche com os mesmos lutadores.
 
 Os três novos adversários têm seis quadros: guarda, dois passos, preparação do golpe, soco e reação ao dano. Ao serem derrotados, a reação inclina e desaparece antes da passagem ser liberada. Recortes e âncoras dos pés ficam em `campaigns.js`; as folhas PNG são transparentes.
 
@@ -34,7 +40,7 @@ Para servir localmente com Node.js: `node tests/serve.cjs`, depois abra `http://
 
 Os especiais atacam na direção em que o personagem está olhando. A recarga aparece na arena e nos botões de toque. O som segue o botão de áudio do menu; a voz sintetizada depende das vozes disponíveis no navegador. A melodia do Hideki funciona sem arquivos de áudio externos.
 
-Ao perder a última vida, a tela de morte mostra os oito lutadores no céu. Use **Tentar de novo** para recomeçar com o mesmo personagem ou **Escolher lutador** para voltar à seleção. **Esc** também abre a seleção.
+Ao perder a última vida, a tela de fim mostra os oito lutadores no céu. Use **Tentar de novo** para reiniciar o mapa ou **Menu de modos** para voltar. No Versus, **Revanche** reinicia o duelo e **Escolher lutador** volta à roleta.
 
 ## Branches de personagens
 
@@ -60,8 +66,6 @@ Teste do controle: `node tests/gamepad-input.test.cjs`.
 
 ## Balbina abandonada
 
-Na seleção de mapas, escolha **Balbina abandonada** e **Explorar cenários** para visitar a cidade abandonada, a UBS Balbina e a sala de vacinação em ruínas. Caminhe até a borda direita para avançar; a saída da terceira área retorna à seleção de mapas. Esta prévia ainda não possui inimigos ou chefe.
-
-Os três ambientes têm névoa animada, que fica estática quando a preferência de movimento reduzido está ativa. A campanha Balbina é separada do Bonde do Asfalto. A imagem original foi preservada. As artes e os prompts estão nos arquivos vaspunch-balbina-*.png e balbina-cenarios-prompts.txt.
+Os três ambientes têm névoa animada, que fica estática quando a preferência de movimento reduzido está ativa. A campanha Balbina é separada do Bonde do Asfalto. As artes e os prompts estão nos arquivos vaspunch-balbina-*.png e balbina-cenarios-prompts.txt.
 
 Teste da névoa: node tests/scene-fog.test.cjs.
